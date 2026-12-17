@@ -1,0 +1,47 @@
+{
+  "name": "portal-relatorios",
+  "titulo": "Levantamento de dados",
+  "description": "Perguntas e respostas para as secretarias informarem quais dados têm para o CIM.",
+  "dominio": "cidade",
+  "version": "0.0.1",
+  "private": true,
+  "scripts": {
+    "dev": "next dev --port 3084",
+    "build": "next build",
+    "start": "next start --port 3084",
+    "lint": "eslint",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage",
+    "cf-typegen": "wrangler types --env-interface CloudflareEnv cloudflare-env.d.ts",
+    "preview": "opennextjs-cloudflare build && opennextjs-cloudflare preview",
+    "deploy": "opennextjs-cloudflare build && opennextjs-cloudflare deploy",
+    "deploy:xyz": "opennextjs-cloudflare build && opennextjs-cloudflare deploy --env xyz"
+  },
+  "dependencies": {
+    "@shared/theme": "*",
+    "@shared/ui": "*",
+    "fflate": "0.8.2",
+    "lucide-react": "^1.22.0",
+    "next": "16.4.6",
+    "react": "19.2.9",
+    "react-dom": "19.2.9",
+    "xlsx": "https://cdn.sheetjs.com/xlsx-0.20.3/xlsx-0.20.3.tgz"
+  },
+  "devDependencies": {
+    "@opennextjs/cloudflare": "^1.20.4",
+    "@shared/testing": "*",
+    "@tailwindcss/postcss": "^4.1.0",
+    "@types/node": "^24",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "@vitest/coverage-v8": "^4.1.10",
+    "eslint": "^9.36.0",
+    "eslint-config-next": "16.4.6",
+    "postcss": "^8",
+    "tailwindcss": "^4.1.0",
+    "typescript": "^5",
+    "vitest": "^4.1.10",
+    "wrangler": "^4.105.0"
+  }
+}

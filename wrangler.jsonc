@@ -1,0 +1,65 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "main": ".open-next/worker.js",
+  "name": "portal-relatorios",
+  "account_id": "555c59adb886314ee69e4522cf30c03b",
+  "compatibility_date": "2026-03-31",
+  "compatibility_flags": [
+    "nodejs_compat",
+    "global_fetch_strictly_public"
+  ],
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS"
+  },
+  "services": [
+    {
+      "binding": "WORKER_SELF_REFERENCE",
+      "service": "portal-relatorios"
+    }
+  ],
+  // Planilhas anexadas pelo portal (arquivo + questionário gerado).
+  "r2_buckets": [{ "binding": "PLANILHAS", "bucket_name": "portal-relatorios-planilhas" }],
+  // Respostas enviadas. O database_id é provisório: troque pelo do `wrangler d1 create` antes do deploy.
+  "d1_databases": [
+    {
+      "binding": "RESPOSTAS_DB",
+      "database_name": "portal-relatorios-respostas",
+      "database_id": "00000000-0000-4000-8000-000000000840",
+      "migrations_dir": "database/migrations"
+    }
+  ],
+  "ratelimits": [{ "name": "LIMITE_ENVIO_IP", "namespace_id": "3841", "simple": { "limit": 20, "period": 60 } }],
+  // Ambiente 3106705.xyz — worker separado (-xyz); infra atual intacta. Deploy: yarn deploy:xyz
+  "env": {
+    "xyz": {
+      "name": "portal-relatorios-xyz",
+      "routes": [
+        {
+          "pattern": "relatorios.3106705.xyz",
+          "custom_domain": true
+        }
+      ],
+      "assets": {
+        "directory": ".open-next/assets",
+        "binding": "ASSETS"
+      },
+      "services": [
+        {
+          "binding": "WORKER_SELF_REFERENCE",
+          "service": "portal-relatorios-xyz"
+        }
+      ],
+      "r2_buckets": [{ "binding": "PLANILHAS", "bucket_name": "portal-relatorios-planilhas-xyz" }],
+      "d1_databases": [
+        {
+          "binding": "RESPOSTAS_DB",
+          "database_name": "portal-relatorios-respostas-xyz",
+          "database_id": "00000000-0000-4000-8000-000000000841",
+          "migrations_dir": "database/migrations"
+        }
+      ],
+      "ratelimits": [{ "name": "LIMITE_ENVIO_IP", "namespace_id": "3842", "simple": { "limit": 20, "period": 60 } }]
+    }
+  }
+}

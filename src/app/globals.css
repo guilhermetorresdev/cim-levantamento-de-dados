@@ -1,0 +1,7 @@
+@import "tailwindcss";
+@import "@shared/theme/globals.css";
+
+/* Levantamento de dados: acento primário. O tema deriva o resto da escala. */
+:root {
+  --portal-accent: #2563eb;
+}
